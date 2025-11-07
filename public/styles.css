@@ -1,0 +1,29 @@
+* {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+h1 {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-weight: bold;
+    font-size: 36px;
+    text-align: center;
+}
+
+h2 {
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    text-align: center;
+}
+
+.club-detail-box {
+    width: 500px;
+    /* height: 150px; */
+    background-color: rgb(240, 240, 240);
+    border: 2px solid #42007b;
+    padding: 20px;
+    margin: 15px;
+    /* box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.2); */
+    
+    /* line-height: 150px; */
+    /* font-family: sans-serif; */
+    /* color: #333; */
+}

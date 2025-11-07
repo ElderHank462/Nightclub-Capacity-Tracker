@@ -1,11 +1,158 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <title>Web Assignment 0</title>
-  <meta name="description" content="First web assignment">
-  <meta name="author" content="student name">
+	<meta charset="utf-8">
+	<title>Web Assignment 0</title>
+	<meta name="description" content="First web assignment">
+	<meta name="author" content="student name">
+	<!-- <link rel="stylesheet" href="styles.css"> -->
+
+	<style>
+		* {
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+		}
+
+		h1 {
+			font-family: Verdana, Geneva, Tahoma, sans-serif;
+			font-weight: bold;
+			font-size: 36px;
+			text-align: center;
+		}
+
+		h2 {
+			font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+			text-align: center;
+		}
+
+		#club-detail-box {
+			width: 500px;
+			margin: 50px auto;
+			border: 2px solid #000000;
+			padding: 20px;
+		}
+
+		#club-dropdown {
+			width: 200px;
+			display: block;
+			margin: 50px auto;
+		}
+	</style>
+
 </head>
+
 <body>
+	<h1>SWEN-344 Web Assignment 0</h1>
+	<h2>Section 02</h2>
+
+
+	<select id="club-dropdown" onchange="updateClubDescription()">
+		<option value="" selected></option>
+		<option value="club-arcane">
+			Club Arcane
+		</option>
+		<option value="club-underground">
+			Club Underground
+		</option>
+		<option value="club-soda">
+			Club Soda
+		</option>
+		<option value="studio-52">
+			Studio 52
+		</option>
+		<option value="ciros">
+			Ciro's
+		</option>
+		<option value="paradisio-garage">
+			Paradisio Garage
+		</option>
+
+	</select>
+
+	<div id="club-detail-box">
+		<h3 id="club-name">Club Name</h3>
+			<h4 id="club-location">Location</h4>
+			<h4 id="club-theme">Musical Theme</h4>
+	</div>
+
+
+
+	<script>
+		const dropdown = document.getElementById("club-dropdown");
+		let selected = dropdown.value;
+		
+		const detailBox = document.getElementById("club-detail-box");
+		const clubName = document.getElementById("club-name");
+		const clubLocation = document.getElementById("club-location");
+		const clubTheme = document.getElementById("club-theme");
+		
+		function updateClubDescription() {
+			selected = dropdown.value;
+			
+			if(selected == "club-arcane") {
+				detailBox.style.backgroundColor = '#83858C';
+				detailBox.style.color = '#CFBFF7';
+
+				clubName.textContent = "Club Arcane";
+				clubLocation.textContent = "Eldritch City, Capacity: 200";
+				clubTheme.textContent = "Magic Jazz";
+			}
+			if(selected == "club-underground") {
+				detailBox.style.backgroundColor = '#222222';
+				detailBox.style.color = '#FFFFFF';
+				
+				
+				clubName.textContent = "Club Underground";
+				clubLocation.textContent = "Downtown, Capacity: 500";
+				clubTheme.textContent = "Sewer Metal";
+			}
+			if(selected == "club-soda") {
+				detailBox.style.backgroundColor = '#7CBA90';
+				detailBox.style.color = '#FFFFFF';
+				
+				
+				clubName.textContent = "Club Soda";
+				clubLocation.textContent = "Cokeville, Capacity: 180";
+				clubTheme.textContent = "Bubble Pop";
+			}
+			if(selected == "studio-52") {
+				detailBox.style.backgroundColor = '#0FA3B1';
+				detailBox.style.color = '#D9E5D6';
+				
+				
+				clubName.textContent = "Studio 52";
+				clubLocation.textContent = "Oak Springs, Capacity: 250";
+				clubTheme.textContent = "Medieval Chant";
+			}
+			if(selected == "ciros") {
+				detailBox.style.backgroundColor = '#BCAA99';
+				detailBox.style.color = '#F2F7F2';
+				
+				
+				clubName.textContent = "Ciro's";
+				clubLocation.textContent = "Generictown, Capacity: 400";
+				clubTheme.textContent = "Stock Music";
+			}
+			if(selected == "paradisio-garage") {
+				detailBox.style.backgroundColor = '#772F1A';
+				detailBox.style.color = '#EEC170';
+				
+				
+				clubName.textContent = "Paradisio Garage";
+				clubLocation.textContent = "Pistontown, Capacity: 340";
+				clubTheme.textContent = "Vroomstep";
+			}
+			else if(selected == "") {
+				detailBox.style.backgroundColor = '#FFFFFF';
+				detailBox.style.color = '#000000';
+				
+				
+				clubName.textContent = "Club Name";
+				clubLocation.textContent = "Location, Capacity: ###";
+				clubTheme.textContent = "Genre";
+			}
+		}
+	</script>
 </body>
+
 </html>
