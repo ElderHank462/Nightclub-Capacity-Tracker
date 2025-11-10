@@ -1,44 +1,59 @@
-const ARCANE_MAX = 100;
-const ARCANE_YELLOW = 70;
+const MAX_THRESHOLDS = [100, 50, 20, 52];
+const YELLOW_THRESHOLDS = [70, 30, 12, 32];
 
-const UNDERGROUND_MAX = 50;
-const UNDERGROUND_YELLOW = 30;
-
-const SODA_MAX = 20;
-const SODA_YELLOW = 12;
-
-const STUDIO_MAX = 52;
-const STUDIO_YELLOW = 32;
-
-
+const GREEN = '#C3F3C0';
+const YELLOW = '#EEBA0B';
+const RED = '#FF674D';
 
 const allCounters = document.getElementsByClassName("occupancy-counter");
+const clubBoxes = document.getElementsByClassName("club-box");
+
+function init() {
+    for (i = 0; i < clubBoxes.length; i++) {
+        clubBoxes[i].style.backgroundColor = GREEN;
+    }
+}
 
 function adjustCount(amount) {
     let selectedClub = document.querySelector('input[name="club"]:checked');
     let occupancyCounter = null;
+    let index = 0;
     
     if(selectedClub != null) {
         if(selectedClub.value == "Club Arcane") {
-            occupancyCounter = allCounters[0];
+            index = 0;
         }
         else if(selectedClub.value == "Club Underground") {
-            occupancyCounter = allCounters[1];
+            index = 1;
         }
         else if(selectedClub.value == "Club Soda") {
-            occupancyCounter = allCounters[2];
+            index = 2;
         }
         else if(selectedClub.value == "Studio 52") {
-            occupancyCounter = allCounters[3];
+            index = 3;
         }
+        occupancyCounter = allCounters[index];
 
         let oldCount = parseInt(occupancyCounter.textContent);
 
         if(oldCount == 0 && amount < 0) 
             return;
         
-
         let newCount = oldCount + parseInt(amount);
         occupancyCounter.textContent = newCount.toString();
+
+        updateColor(clubBoxes[index], newCount, YELLOW_THRESHOLDS[index], MAX_THRESHOLDS[index]);
+    }
+}
+
+function updateColor(element, currentOccupancy, yellowThreshold, maxThreshold) {
+    if(currentOccupancy >= maxThreshold) {
+        element.style.backgroundColor = RED;
+    }
+    else if(currentOccupancy >= yellowThreshold) {
+        element.style.backgroundColor = YELLOW;
+    }
+    else {
+        element.style.backgroundColor = GREEN;
     }
 }
