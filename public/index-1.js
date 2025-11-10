@@ -1,0 +1,12 @@
+const ARCANE_MAX = 100;
+const ARCANE_YELLOW = 70;
+
+const UNDERGROUND_MAX = 50;
+const UNDERGROUND_YELLOW = 30;
+
+const SODA_MAX = 20;
+const SODA_YELLOW = 12;
+
+const STUDIO_MAX = 52;
+const STUDIO_YELLOW = 32;
+
