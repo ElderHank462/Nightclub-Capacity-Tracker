@@ -15,7 +15,6 @@ h2 {
 }
 
 .club-box {
-    /* width: %; */
     height: 150px;
     background-color: rgb(240, 240, 240);
     border: 2px solid #42007b;
@@ -36,10 +35,30 @@ h2 {
     text-align: center;
 }
 
+.club-radio-button {
+    width: 200px;  
+}
+
 #club-window {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr 1fr;
     grid-template-rows: auto auto;
 
     width: 100%;
+}
+
+#club-picker {
+    width: 300px;
+    margin: 20px auto;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background-color: rgb(240, 240, 240);
+    border: 2px solid #42007b;
+    border-radius: 25px;
+    padding: 20px;
+    /* margin: 15px; */
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.2);
 }
