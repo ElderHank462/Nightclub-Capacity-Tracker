@@ -1,35 +1,42 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
+import Counter from './components/Counter';
+import Display from './components/Display';
 
 function App() {
-  const [count, setCount] = useState(0)
+	const [count, setCount] = useState([]);
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React + SWEN 344</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          hello world!
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+	return (
+		<>
+			<h1>Nightclub Capacity</h1>
+			<h3>Each time someone enters/leaves the club, select the correct club and click the appropriate button</h3>
+			<div>
+				<div id="club-window">
+					<Display clubName={"Club Arcane"}></Display>
+					<Display clubName={"Club Underground"}></Display>
+					<Display clubName={"Club Soda"}></Display>
+					<Display clubName={"Studio 52"}></Display>
+
+					<div class="occupancy-counter">
+						0
+					</div>
+
+					<div class="occupancy-counter">
+						0
+					</div>
+
+					<div class="occupancy-counter">
+						0
+					</div>
+
+					<div class="occupancy-counter">
+						0
+					</div> 
+
+				</div> 
+			</div>
+		</>
+	)
 }
 
 export default App
