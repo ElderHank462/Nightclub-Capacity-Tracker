@@ -68,7 +68,8 @@ button:hover {
 }
 
 .club-radio-button {
-    width: 200px;  
+    width: 200px; 
+    text-align: left; 
 }
 
 #club-window {
