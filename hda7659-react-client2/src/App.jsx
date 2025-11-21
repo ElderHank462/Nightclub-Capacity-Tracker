@@ -17,21 +17,10 @@ function App() {
 					<Display clubName={"Club Soda"}></Display>
 					<Display clubName={"Studio 52"}></Display>
 
-					<div class="occupancy-counter">
-						0
-					</div>
-
-					<div class="occupancy-counter">
-						0
-					</div>
-
-					<div class="occupancy-counter">
-						0
-					</div>
-
-					<div class="occupancy-counter">
-						0
-					</div> 
+					<Counter></Counter>
+					<Counter></Counter>
+					<Counter></Counter>
+					<Counter></Counter>
 
 				</div> 
 			</div>

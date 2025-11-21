@@ -1,8 +1,7 @@
-export default function Counter({clubName}) {
+export default function Counter() {
     return (
-        <div class="club-box">
-            <div>{clubName}</div>
-            <div class="message"></div>
+        <div class="occupancy-counter">
+            0
         </div>
     );
 }
