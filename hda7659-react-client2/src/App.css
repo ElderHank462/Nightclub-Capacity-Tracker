@@ -34,9 +34,13 @@ button:hover {
     font-size: 40px;
     text-align: center;
 
-    width: 70px;
-    height: 70px;
+    width: 80px;
+    margin: 5px;
 
+    padding:10px 20px;
+
+    border: 2px solid black;
+    
     border-radius: 15px;
 }
 
