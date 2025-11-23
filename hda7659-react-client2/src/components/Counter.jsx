@@ -1,7 +1,7 @@
-export default function Counter() {
+export default function Counter({value}) {
     return (
         <div class="occupancy-counter">
-            0
+            {value}
         </div>
     );
 }

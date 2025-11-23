@@ -18,9 +18,10 @@ function App() {
 		if(newCount < 0) {
 			return;
 		}
+		let temp_counts = count.slice();
+		temp_counts[index] = newCount;
 		
-		count[index] = newCount;
-		console.log(index + " count: " + newCount);
+		setCount(temp_counts);
 	}
 
 	return (
@@ -34,10 +35,10 @@ function App() {
 					<Display clubName={"Club Soda"}></Display>
 					<Display clubName={"Studio 52"}></Display>
 
-					<Counter></Counter>
-					<Counter></Counter>
-					<Counter></Counter>
-					<Counter></Counter>
+					<Counter value={count[0]}></Counter>
+					<Counter value={count[1]}></Counter>
+					<Counter value={count[2]}></Counter>
+					<Counter value={count[3]}></Counter>
 
 				</div> 
 			</div>
