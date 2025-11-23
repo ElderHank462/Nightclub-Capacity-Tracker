@@ -7,7 +7,21 @@ import CounterButtons from './components/CounterButton';
 import CounterButton from './components/CounterButton';
 
 function App() {
-	const [count, setCount] = useState([]);
+	const [count, setCount] = useState([0, 0, 0, 0]);
+	const [selectedClub, setSelectedClub] = useState(null);
+
+
+	function modifyCount(amount, index) {
+
+		let newCount = count[index];
+		newCount += amount;
+		if(newCount < 0) {
+			return;
+		}
+		
+		count[index] = newCount;
+		console.log(index + " count: " + newCount);
+	}
 
 	return (
 		<>
@@ -29,19 +43,16 @@ function App() {
 			</div>
 
 			<div id="club-picker">
-				<ClubButton clubId={"club-arcane"} clubName={"Club Arcane"}></ClubButton>
-				<ClubButton clubId={"club-underground"} clubName={"Club Underground"}></ClubButton>
-				<ClubButton clubId={"club-soda"} clubName={"Club Soda"}></ClubButton>
-				<ClubButton clubId={"Studio 52"} clubName={"Studio 52"}></ClubButton>
+				<ClubButton clubId={"club-arcane"} clubName={"Club Arcane"} onPickerClick={() => setSelectedClub(0)}></ClubButton>
+				<ClubButton clubId={"club-underground"} clubName={"Club Underground"} onPickerClick={() => setSelectedClub(1)}></ClubButton>
+				<ClubButton clubId={"club-soda"} clubName={"Club Soda"} onPickerClick={() => setSelectedClub(2)}></ClubButton>
+				<ClubButton clubId={"Studio 52"} clubName={"Studio 52"} onPickerClick={() => setSelectedClub(3)}></ClubButton>
 			</div>
 
 			<div id="counter-buttons">
-				<CounterButton increment={true}></CounterButton>
-				<CounterButton increment={false}></CounterButton>
-				{/* <CounterButton increment="true"></CounterButton>
-				<CounterButton increment="false"></CounterButton> */}
-				{/* <button onclick="adjustCount(1)">+</button>
-				<button onclick="adjustCount(-1)">-</button> */}
+				<CounterButton increment={true} onCounterClick={modifyCount} clubIndex={selectedClub}></CounterButton>
+				<CounterButton increment={false} onCounterClick={modifyCount} clubIndex={selectedClub}></CounterButton>
+				
 			</div>
 		</>
 	)

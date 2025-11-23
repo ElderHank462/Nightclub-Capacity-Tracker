@@ -1,4 +1,4 @@
-export default function CounterButton({increment}) {
+export default function CounterButton({increment, onCounterClick, clubIndex}) {
     let text = "-";
     let amount = -1;
     
@@ -9,6 +9,6 @@ export default function CounterButton({increment}) {
 
     return (
         // Adjust count by the newly set amount
-        <button >{text}</button>
+        <button onClick={() => onCounterClick(amount, clubIndex)}>{text}</button>
     );
 }
