@@ -57,7 +57,7 @@ export default function Display({clubName, location, genre, yellowThreshold, red
         <>
             <Card className='h-100'>
                 <CardHeader style={displayStyle}>
-                    <EditModal></EditModal>
+                    <EditModal clubName={clubName} location={location} genre={genre} yellowThreshold={yellowThreshold} redThreshold={redThreshold}></EditModal>
                 </CardHeader>
                 <CardBody style={displayStyle}>
                     <CardTitle tag="h5">
