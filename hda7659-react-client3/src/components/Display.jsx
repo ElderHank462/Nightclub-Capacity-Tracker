@@ -1,7 +1,8 @@
-import { Card, Button, CardBody, CardTitle, CardSubtitle, CardText } from 'reactstrap';
+import { Card, Button, CardBody, CardTitle, CardSubtitle, CardText, CardHeader } from 'reactstrap';
 import CounterButton from './CounterButton';
 import Counter from './Counter';
 import { useState } from 'react';
+import EditModal from './EditModal';
 
 export default function Display({clubName, location, genre, yellowThreshold, redThreshold}) {
     const GREEN = '#C3F3C0';
@@ -53,29 +54,35 @@ export default function Display({clubName, location, genre, yellowThreshold, red
     }
 
     return (
-        <Card className='h-100'>
-            <CardBody style={displayStyle}>
-                <CardTitle tag="h5">
-                    {clubName}
-                </CardTitle>
+        <>
+            <Card className='h-100'>
+                <CardHeader style={displayStyle}>
+                    <EditModal></EditModal>
+                </CardHeader>
+                <CardBody style={displayStyle}>
+                    <CardTitle tag="h5">
+                        {clubName}
+                    </CardTitle>
 
-                <CardSubtitle
-                    className="mb-2 text-muted"
-                    tag="h6"
-                >
-                    {location}
-                </CardSubtitle>
+                    <CardSubtitle
+                        className="mb-2 text-muted"
+                        tag="h6"
+                    >
+                        {location}
+                    </CardSubtitle>
 
-                <CardText>
-                    Genre: {genre}
-                    <br></br>
-                    {message}
-                </CardText>
+                    <CardText>
+                        Genre: {genre}
+                        <br></br>
+                        {message}
+                    </CardText>
 
-                <CounterButton increment={true} onCounterClick={() => modifyCount(1)} isDisabled={incrementDisabled}></CounterButton>
-                <CounterButton increment={false} onCounterClick={() => modifyCount(-1)} isDisabled={decrementDisabled}></CounterButton>
-                <Counter value={count}></Counter>
-            </CardBody>
-        </Card>
+                    <CounterButton increment={true} onCounterClick={() => modifyCount(1)} isDisabled={incrementDisabled}></CounterButton>
+                    <CounterButton increment={false} onCounterClick={() => modifyCount(-1)} isDisabled={decrementDisabled}></CounterButton>
+                    <Counter value={count}></Counter>
+                </CardBody>
+            </Card>
+            
+        </>
     );
 }
