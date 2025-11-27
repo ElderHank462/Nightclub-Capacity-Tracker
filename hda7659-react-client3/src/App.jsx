@@ -35,33 +35,37 @@ function App() {
 				<div id="club-window">
 					<Display 
 						clubName={"Club Arcane"} 
+            location={"New York City"}
+            genre={"Math Rock"}
 						countsArray={count} myIndex={0} 
 						yellowThreshold={yellowThresholds[0]} 
 						redThreshold={redThresholds[0]}>
 					</Display>
 					<Display 
 						clubName={"Club Underground"} 
+            location={"Chicago"}
+            genre={"Punk"}
 						countsArray={count} myIndex={1} 
 						yellowThreshold={yellowThresholds[1]} 
 						redThreshold={redThresholds[1]}>
 					</Display>
 					<Display 
 						clubName={"Club Soda"} 
+            location={"Boston"}
+            genre={"Folktronica"}
 						countsArray={count} myIndex={2} 
 						yellowThreshold={yellowThresholds[2]} 
 						redThreshold={redThresholds[2]}>
 					</Display>
 					<Display 
 						clubName={"Studio 52"} 
+            location={"Montreal"}
+            genre={"Cloud Rap"}
 						countsArray={count} myIndex={3} 
 						yellowThreshold={yellowThresholds[3]} 
 						redThreshold={redThresholds[3]}>
 					</Display>
 
-					<Counter value={count[0]}></Counter>
-					<Counter value={count[1]}></Counter>
-					<Counter value={count[2]}></Counter>
-					<Counter value={count[3]}></Counter>
 
 				</div> 
 			</div>
