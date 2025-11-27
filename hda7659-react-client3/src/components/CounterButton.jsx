@@ -1,6 +1,6 @@
 import { Button } from 'reactstrap';
 
-export default function CounterButton({increment, onCounterClick, clubIndex}) {
+export default function CounterButton({increment, onCounterClick, isDisabled}) {
     let text = "-";
     let amount = -1;
     let color = "danger";
@@ -12,9 +12,6 @@ export default function CounterButton({increment, onCounterClick, clubIndex}) {
     }
 
     return (
-        // Adjust count by the newly set amount
-        <Button color={color}>{text}</Button>
-        
-        // <button onClick={() => onCounterClick(amount, clubIndex)} style={{ backgroundColor: color }}>{text}</button>
+        <Button color={color} onClick={onCounterClick} disabled={isDisabled} className='p-5 fs-4'>{text}</Button>
     );
 }

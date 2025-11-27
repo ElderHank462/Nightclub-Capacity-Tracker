@@ -1,23 +1,49 @@
 import { Card, Button, CardBody, CardTitle, CardSubtitle, CardText } from 'reactstrap';
 import CounterButton from './CounterButton';
 import Counter from './Counter';
+import { useState } from 'react';
 
-export default function Display({clubName, location, genre, countsArray, myIndex, yellowThreshold, redThreshold}) {
+export default function Display({clubName, location, genre, yellowThreshold, redThreshold}) {
     const GREEN = '#C3F3C0';
     const YELLOW = '#EEBA0B';
     const RED = '#FF674D';
 
     let message = '';
+    const [incrementDisabled, setIncrementDisabled] = useState(false);
+    const [decrementDisabled, setDecrementDisabled] = useState(true);
 
     let displayStyle = {
         backgroundColor: GREEN
     };
 
-    if(countsArray[myIndex] < yellowThreshold) {
+    const [count, setCount] = useState(0);
+
+    function modifyCount(amount) {
+        let newCount = count + amount;
+
+        if(newCount < 0 || newCount > redThreshold) 
+            return;
+        
+
+        if(newCount == 0)
+            setDecrementDisabled(true);
+        else
+            setDecrementDisabled(false);
+
+        if(newCount == redThreshold)
+            setIncrementDisabled(true);
+        else
+            setIncrementDisabled(false);
+
+        setCount(newCount);
+    }
+
+
+    if(count < yellowThreshold) {
         displayStyle.backgroundColor = GREEN;
         message = 'Welcome!';
     }
-    else if (countsArray[myIndex] >= yellowThreshold && countsArray[myIndex] < redThreshold) {
+    else if (count >= yellowThreshold && count < redThreshold) {
         displayStyle.backgroundColor = YELLOW;
         message = 'Warn the bouncers...';
     }
@@ -27,12 +53,8 @@ export default function Display({clubName, location, genre, countsArray, myIndex
     }
 
     return (
-        // <div class="club-box" style={displayStyle}>
-        //     <div>{clubName}</div>
-        //     <div class="message">{message}</div>
-        // </div>
-        <Card>
-            <CardBody>
+        <Card className='h-100'>
+            <CardBody style={displayStyle}>
                 <CardTitle tag="h5">
                     {clubName}
                 </CardTitle>
@@ -46,11 +68,13 @@ export default function Display({clubName, location, genre, countsArray, myIndex
 
                 <CardText>
                     Genre: {genre}
+                    <br></br>
+                    {message}
                 </CardText>
 
-                <CounterButton increment={true}></CounterButton>
-                <CounterButton increment={false}></CounterButton>
-                <Counter value={0}></Counter>
+                <CounterButton increment={true} onCounterClick={() => modifyCount(1)} isDisabled={incrementDisabled}></CounterButton>
+                <CounterButton increment={false} onCounterClick={() => modifyCount(-1)} isDisabled={decrementDisabled}></CounterButton>
+                <Counter value={count}></Counter>
             </CardBody>
         </Card>
     );
