@@ -112,7 +112,7 @@ export default function AddModal({addClubCommand}) {
                                 <Input
                                     id="yellow-threshold"
                                     name="yellowThreshold"
-                                    placeholder="..."
+                                    placeholder="80"
                                     type="number"
                                     min="1"
                                     onChange={handleChange}
@@ -125,7 +125,7 @@ export default function AddModal({addClubCommand}) {
                                 <Input
                                     id="red-threshold"
                                     name="redThreshold"
-                                    placeholder="..."
+                                    placeholder="100"
                                     type="number"
                                     min="2"
                                     onChange={handleChange}
