@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { Container, Col, Row, Input, Label } from 'reactstrap';
+import { Container, Col, Row, Input, Label, Button } from 'reactstrap';
 import './App.css'
-import Display from './components/Display';
 import CardGrid from './components/CardGrid';
+import AddModal from './components/AddModal';
 
 function App() {
 	const [clubData, setClubData] = useState(
@@ -62,12 +62,21 @@ function App() {
 		}
 	}
 
+	function addClub(data) {
+		let newClubsArray = clubData.slice();
+		newClubsArray.push(data);
+		setClubData(newClubsArray);
+	}
+
 	
 	return (
 		<>
 			<h1>Nightclub Capacity</h1>
 			<h3>Each time someone enters/leaves the club, select the correct club and click the appropriate button</h3>
-			<Label for="filter-input" className='mx-5 text-left w-75'>Search by location:</Label>
+			
+			<AddModal addClubCommand={addClub}></AddModal>
+
+			<Label for="filter-input" className='mx-5 text-left d-block'>Search by location:</Label>
 			<Input id="filter-input" type="text" onChange={(e) => {
 				setFilter(e.target.value);
 			}} className='mx-auto w-75 '></Input>
