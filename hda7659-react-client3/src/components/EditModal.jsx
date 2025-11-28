@@ -21,12 +21,10 @@ export default function EditModal({id, clubName, location, genre, yellowThreshol
         ...prevState,
         [name]: value
         }));
-        // console.log(formData);
     };
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        console.log("Submitting data:", formData);
 
         applyEditsCommand(formData);
     };

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Container, Col, Row } from 'reactstrap';
+import { Container, Col, Row, Input } from 'reactstrap';
 import './App.css'
 import Display from './components/Display';
 import CardGrid from './components/CardGrid';
@@ -42,10 +42,11 @@ function App() {
 		]
 	);
 
+	const [filter, setFilter] = useState("");
+
 
 	function editClub(newData) {
 		let id = newData.id;
-		console.log("Edit club called with data: ", newData);
 
 		for (let index = 0; index < clubData.length; index++) {
 			const club = clubData[index];
@@ -53,7 +54,6 @@ function App() {
 				// let copy = Object.assign({}, club);
 				let updatedArray = clubData.slice();
 				updatedArray[index] = newData;
-				console.log("New array: ", updatedArray);
 				setClubData(updatedArray);
 				return;
 			}
@@ -67,8 +67,11 @@ function App() {
 		<>
 			<h1>Nightclub Capacity</h1>
 			<h3>Each time someone enters/leaves the club, select the correct club and click the appropriate button</h3>
+			<Input type="text" onChange={(e) => {
+				setFilter(e.target.value);
+			}}></Input>
 			<Container className='my-5 vh-100'>
-				<CardGrid data={clubData} applyEditsCommand={editClub}/>
+				<CardGrid data={clubData} applyEditsCommand={editClub} filter={filter}/>
 			</Container>
 		</>
 	)

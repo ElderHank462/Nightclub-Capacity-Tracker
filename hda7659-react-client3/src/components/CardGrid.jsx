@@ -1,14 +1,28 @@
 import Display from "./Display";
 import { Row } from "reactstrap";
 
-export default function CardList({data, applyEditsCommand}) {
+export default function CardList({data, applyEditsCommand, filter}) {
     if (!data || data.length === 0) {
         return <Alert color="info">No cards available to display.</Alert>;
     }
 
+    let filteredData = [];
+
+    if(filter == "") {
+        filteredData = data;
+    }
+    else {
+        for (let index = 0; index < data.length; index++) {
+            const club = data[index];
+            if(club.location.includes(filter)) {
+                filteredData.push(club);
+            }
+        }
+    }
+
     return (
         <Row className="g-4">
-        {data.map((item) => (
+        {filteredData.map((item) => (
             <Display 
                 key={item.id}
                 id={item.id}

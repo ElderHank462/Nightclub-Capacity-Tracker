@@ -20,7 +20,6 @@ export default function Display({id, clubName, location, genre, yellowThreshold,
     const [count, setCount] = useState(0);
 
     function modifyCount(amount) {
-        console.log(clubName + " Thresholds: yellow=" + yellowThreshold + ", red=" + redThreshold);
         let newCount = count + amount;
 
         if(newCount < 0 || newCount > redThreshold) 
