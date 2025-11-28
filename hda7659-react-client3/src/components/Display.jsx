@@ -53,11 +53,6 @@ export default function Display({id, clubName, location, genre, yellowThreshold,
         message = 'No one allowed in!';
     }
 
-    // function applyEdits(formData) {
-    //     console.log("Data received: ", formData);
-    //     applyEditsCommand(formData);
-    // }
-
     return (
         <Col xs="12" md="6" lg="3">
             <Card className='h-100'>
