@@ -1,10 +1,10 @@
-import { Card, Button, CardBody, CardTitle, CardSubtitle, CardText, CardHeader } from 'reactstrap';
+import { Card, Button, CardBody, CardTitle, CardSubtitle, CardText, CardHeader, Col } from 'reactstrap';
 import CounterButton from './CounterButton';
 import Counter from './Counter';
 import { useState } from 'react';
 import EditModal from './EditModal';
 
-export default function Display({clubName, location, genre, yellowThreshold, redThreshold}) {
+export default function Display({id, clubName, location, genre, yellowThreshold, redThreshold, applyEditsCommand}) {
     const GREEN = '#C3F3C0';
     const YELLOW = '#EEBA0B';
     const RED = '#FF674D';
@@ -53,11 +53,16 @@ export default function Display({clubName, location, genre, yellowThreshold, red
         message = 'No one allowed in!';
     }
 
+    // function applyEdits(formData) {
+    //     console.log("Data received: ", formData);
+    //     applyEditsCommand(formData);
+    // }
+
     return (
-        <>
+        <Col xs="12" md="6" lg="3">
             <Card className='h-100'>
                 <CardHeader style={displayStyle}>
-                    <EditModal clubName={clubName} location={location} genre={genre} yellowThreshold={yellowThreshold} redThreshold={redThreshold}></EditModal>
+                    <EditModal id={id} clubName={clubName} location={location} genre={genre} yellowThreshold={yellowThreshold} redThreshold={redThreshold} applyEditsCommand={applyEditsCommand}></EditModal>
                 </CardHeader>
                 <CardBody style={displayStyle}>
                     <CardTitle tag="h5">
@@ -82,7 +87,7 @@ export default function Display({clubName, location, genre, yellowThreshold, red
                     <Counter value={count}></Counter>
                 </CardBody>
             </Card>
+        </Col>
             
-        </>
     );
 }
