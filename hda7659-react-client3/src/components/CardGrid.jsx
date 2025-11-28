@@ -1,7 +1,7 @@
 import Display from "./Display";
-import { Row } from "reactstrap";
+import { Row, Alert } from "reactstrap";
 
-export default function CardList({data, applyEditsCommand, filter}) {
+export default function CardList({data, applyEditsCommand, deleteCommand, filter}) {
     if (!data || data.length === 0) {
         return <Alert color="info">No cards available to display.</Alert>;
     }
@@ -32,6 +32,7 @@ export default function CardList({data, applyEditsCommand, filter}) {
                 yellowThreshold={item.yellowThreshold} 
                 redThreshold={item.redThreshold}
                 applyEditsCommand={applyEditsCommand}
+                deleteCommand={deleteCommand}
                 >
             </Display>
         ))}

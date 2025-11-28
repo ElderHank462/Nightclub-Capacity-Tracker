@@ -1,10 +1,11 @@
-import { Card, Button, CardBody, CardTitle, CardSubtitle, CardText, CardHeader, Col } from 'reactstrap';
+import { Card, CardBody, CardTitle, CardSubtitle, CardText, CardHeader, Col } from 'reactstrap';
 import CounterButton from './CounterButton';
 import Counter from './Counter';
 import { useState } from 'react';
 import EditModal from './EditModal';
+import DeleteModal from './DeleteModal';
 
-export default function Display({id, clubName, location, genre, yellowThreshold, redThreshold, applyEditsCommand}) {
+export default function Display({id, clubName, location, genre, yellowThreshold, redThreshold, applyEditsCommand, deleteCommand}) {
     const GREEN = '#C3F3C0';
     const YELLOW = '#EEBA0B';
     const RED = '#FF674D';
@@ -60,6 +61,7 @@ export default function Display({id, clubName, location, genre, yellowThreshold,
             <Card className='h-100'>
                 <CardHeader style={displayStyle}>
                     <EditModal id={id} clubName={clubName} location={location} genre={genre} yellowThreshold={yellowThreshold} redThreshold={redThreshold} applyEditsCommand={applyEditsCommand}></EditModal>
+                    <DeleteModal id={id} deleteCommand={deleteCommand}></DeleteModal>
                 </CardHeader>
                 <CardBody style={displayStyle}>
                     <CardTitle tag="h5">

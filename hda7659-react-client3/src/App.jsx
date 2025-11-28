@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Container, Col, Row, Input, Label, Button } from 'reactstrap';
+import { Container, Input, Label, } from 'reactstrap';
 import './App.css'
 import CardGrid from './components/CardGrid';
 import AddModal from './components/AddModal';
@@ -68,6 +68,21 @@ function App() {
 		setClubData(newClubsArray);
 	}
 
+	function deleteClub(id) {
+		let clubIndex = -1;
+		for (let index = 0; index < clubData.length; index++) {
+			const club = clubData[index];
+			if(club.id == id)
+				clubIndex = index;
+		}
+		let newData = clubData.slice();
+
+		if (clubIndex != -1) {
+			newData.splice(clubIndex, 1);
+		}
+		setClubData(newData);
+	}
+
 	
 	return (
 		<>
@@ -81,7 +96,7 @@ function App() {
 				setFilter(e.target.value);
 			}} className='mx-auto w-75 '></Input>
 			<Container className='my-5 vh-100'>
-				<CardGrid data={clubData} applyEditsCommand={editClub} filter={filter}/>
+				<CardGrid data={clubData} applyEditsCommand={editClub} deleteCommand={deleteClub} filter={filter}/>
 			</Container>
 		</>
 	)

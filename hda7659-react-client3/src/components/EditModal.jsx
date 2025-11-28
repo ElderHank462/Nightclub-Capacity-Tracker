@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Button, Modal, ModalHeader, ModalBody, ModalFooter, Form, FormGroup, Label, Col, Input } from 'reactstrap';
 
 export default function EditModal({id, clubName, location, genre, yellowThreshold, redThreshold, applyEditsCommand}) {
@@ -31,8 +31,8 @@ export default function EditModal({id, clubName, location, genre, yellowThreshol
 
 
     return (
-        <div>
-            <Button outline="secondary" onClick={toggle}>
+        <div className='d-inline-block mx-1'>
+            <Button color="secondary" outline onClick={toggle} className='d-inline-block'>
                 Edit
             </Button>
             <Modal isOpen={modal} toggle={toggle}>
