@@ -26,6 +26,7 @@ export default function EditModal({id, clubName, location, genre, yellowThreshol
 
     const handleSubmit = (e) => {
         e.preventDefault();
+        console.log("Submitting data:", formData);
 
         applyEditsCommand(formData);
     };
@@ -96,6 +97,7 @@ export default function EditModal({id, clubName, location, genre, yellowThreshol
                                     placeholder={redThreshold}
                                     type="number"
                                     min="2"
+                                    onChange={handleChange}
                                     />
                             </Col>
                         </FormGroup>
