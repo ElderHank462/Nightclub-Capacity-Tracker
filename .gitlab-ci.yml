@@ -4,8 +4,8 @@ image:
 variables:
   CURR_APP: "" #Will be changed to your React project name.  Do not modify
   PROJECT_NAME2: hda7659-react-client2 #e.g. abc123-react-client2.  Change to YOUR project
-  PROJECT_NAME3: none  #e.g. abc123-react-client3.  Change to YOUR project
-  PROJECT_NAME4: none  #e.g. abc123-react-client4.  Change to YOUR project
+  PROJECT_NAME3: hda7659-react-client3  #e.g. abc123-react-client3.  Change to YOUR project
+  PROJECT_NAME4: hda7659-react-client4  #e.g. abc123-react-client4.  Change to YOUR project
   OUTPUT_DIR2: public/$PROJECT_NAME2
   OUTPUT_DIR3: public/$PROJECT_NAME3
   OUTPUT_DIR4: public/$PROJECT_NAME4
