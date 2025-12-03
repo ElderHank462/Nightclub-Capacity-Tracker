@@ -1,5 +1,3 @@
--- tables: clubs
--- fields: id (prim key), name, location, genre, yellow, red, current occupancy
 DROP TABLE IF EXISTS clubs;
 
 CREATE TABLE clubs(
@@ -7,9 +5,9 @@ CREATE TABLE clubs(
     club_name VARCHAR(50),
     location VARCHAR(50),
     genre VARCHAR(30),
-    yellow_threshold NUMERIC(3, 0),
-    red_threshold NUMERIC(3, 0),
-    current_occupancy NUMERIC(3,0) DEFAULT 0
+    yellow_threshold VARCHAR(3),
+    red_threshold VARCHAR(3),
+    current_occupancy VARCHAR(3) DEFAULT '0'
 );
 
 -- INITIAL DATA

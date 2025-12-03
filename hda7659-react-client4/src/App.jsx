@@ -7,38 +7,38 @@ import AddModal from './components/AddModal';
 function App() {
 	const [clubData, setClubData] = useState(
 		[
-			{
-				id: 1,
-				clubName: 'Club Arcane',
-				location: 'New York City',
-				genre: 'Math Rock',
-				yellowThreshold: 70,
-				redThreshold: 100
-			},
-			{
-				id: 2,
-				clubName: 'Club Underground',
-				location: 'Chicago',
-				genre: 'Punk',
-				yellowThreshold: 50,
-				redThreshold: 70
-			},
-			{
-				id: 3,
-				clubName: 'Club Soda',
-				location: 'Boston',
-				genre: 'Folktronica',
-				yellowThreshold: 12,
-				redThreshold: 20
-			},
-			{
-				id: 4,
-				clubName: 'Studio 52',
-				location: 'Montreal',
-				genre: 'Cloud Rap',
-				yellowThreshold: 32,
-				redThreshold: 52
-			}
+			// {
+			// 	id: 1,
+			// 	clubName: 'Club Arcane',
+			// 	location: 'New York City',
+			// 	genre: 'Math Rock',
+			// 	yellowThreshold: 70,
+			// 	redThreshold: 100
+			// },
+			// {
+			// 	id: 2,
+			// 	clubName: 'Club Underground',
+			// 	location: 'Chicago',
+			// 	genre: 'Punk',
+			// 	yellowThreshold: 50,
+			// 	redThreshold: 70
+			// },
+			// {
+			// 	id: 3,
+			// 	clubName: 'Club Soda',
+			// 	location: 'Boston',
+			// 	genre: 'Folktronica',
+			// 	yellowThreshold: 12,
+			// 	redThreshold: 20
+			// },
+			// {
+			// 	id: 4,
+			// 	clubName: 'Studio 52',
+			// 	location: 'Montreal',
+			// 	genre: 'Cloud Rap',
+			// 	yellowThreshold: 32,
+			// 	redThreshold: 52
+			// }
 		]
 	);
 
