@@ -12,9 +12,7 @@ class MyComponent extends Component{
     }
 
     fetchData = () => {
-         console.log("Fetch data");
-        
-        fetch('http://localhost:4999/example_api')
+         fetch('http://localhost:4999/clubs')
          .then(
              (response) => 
              {
@@ -53,19 +51,19 @@ class MyComponent extends Component{
             return (<div><p>No data returned from server</p></div>)
         else
         {
-            return (
-                <div>
-                    <div><h2>The api response is: </h2>
-                    {
-                        Object.keys(this.state.data).map(i => 
-                                <div>
-                                { this.state.data[i].map(x => x + ";" )};
-                                </div>
-                            )
-                    }
-                    </div>
+        return (
+            <div>
+                <div><h2>The api response is: </h2>
+                {
+                    Object.keys(this.state.data).map(i => 
+                            <div>
+                               { this.state.data[i].map(x => x + ";" )};
+                            </div>
+                        )
+                }
                 </div>
-            )
+            </div>
+        )
         }
     }
 }
