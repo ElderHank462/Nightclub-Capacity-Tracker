@@ -22,12 +22,9 @@ function App() {
 
 	const [filter, setFilter] = useState("");
 
-	// HTTP SETUP
-	const [data, setData] = useState("");
 
 
 	function updateData(apiResponse) {
-		setData(apiResponse);
 
 		let newClubData = []
 		for (let index = 0; index < apiResponse.length; index++) {
@@ -75,7 +72,7 @@ function App() {
 
 	}
 
-	function deleteData(clubId) {
+	function deleteClub(clubId) {
 		fetch(`http://localhost:4999/clubs/${clubId}`, {
 			method: 'DELETE'
 		})
@@ -95,18 +92,13 @@ function App() {
 		)
 		.catch((error) => 
 			{console.log(error);
-				updateData("");
+				fetchData("");
 			} )
 
 	}
 
 	useEffect(() => {
-		const timer = setTimeout(() => {
-			fetchData();
-		// Your API call or logic goes here
-		}, 1000);
-
-		return () => clearTimeout(timer);
+		fetchData();
 	}, []);
 
 
@@ -130,23 +122,51 @@ function App() {
 	function addClub(data) {
 		let newClubsArray = clubData.slice();
 		newClubsArray.push(data);
-		setClubData(newClubsArray);
+
+		fetch('http://localhost:4999/clubs', {
+			method: 'POST',
+			headers: {
+				'Content-Type': 'application/json'
+			},
+			body: JSON.stringify(data)
+		})
+		.then(
+			(response) => 
+			{
+				if (response.status === 200)
+				{
+					return (response.json()) ;
+				}
+				else
+				{
+					return ([ ["status ", response.status]]);
+				}
+			}
+		)//The promise response is returned, then we extract the json data
+		.then (fetchData())
+		.catch((error) => 
+			{
+				console.log(error);
+				fetchData();
+			} )
 	}
 
-	function deleteClub(id) {
-		let clubIndex = -1;
-		for (let index = 0; index < clubData.length; index++) {
-			const club = clubData[index];
-			if(club.id == id)
-				clubIndex = index;
-		}
-		let newData = clubData.slice();
+	// function deleteClub(id) {
+	// 	deleteData(id);
 
-		if (clubIndex != -1) {
-			newData.splice(clubIndex, 1);
-		}
-		setClubData(newData);
-	}
+	// 	// let clubIndex = -1;
+	// 	// for (let index = 0; index < clubData.length; index++) {
+	// 	// 	const club = clubData[index];
+	// 	// 	if(club.id == id)
+	// 	// 		clubIndex = index;
+	// 	// }
+	// 	// let newData = clubData.slice();
+
+	// 	// if (clubIndex != -1) {
+	// 	// 	newData.splice(clubIndex, 1);
+	// 	// }
+	// 	// setClubData(newData);
+	// }
 
 	
 	return (
