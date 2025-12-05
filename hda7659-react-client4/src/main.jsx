@@ -9,6 +9,5 @@ import ExampleComponent from './components/ExampleComponent.jsx'
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />
-    {/* <ExampleComponent /> */}
   </StrictMode>,
 )

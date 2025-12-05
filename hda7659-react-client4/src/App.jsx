@@ -16,30 +16,6 @@ function App() {
 			// 	genre: 'Math Rock',
 			// 	yellowThreshold: 70,
 			// 	redThreshold: 100
-			// },
-			// {
-			// 	id: 2,
-			// 	clubName: 'Club Underground',
-			// 	location: 'Chicago',
-			// 	genre: 'Punk',
-			// 	yellowThreshold: 50,
-			// 	redThreshold: 70
-			// },
-			// {
-			// 	id: 3,
-			// 	clubName: 'Club Soda',
-			// 	location: 'Boston',
-			// 	genre: 'Folktronica',
-			// 	yellowThreshold: 12,
-			// 	redThreshold: 20
-			// },
-			// {
-			// 	id: 4,
-			// 	clubName: 'Studio 52',
-			// 	location: 'Montreal',
-			// 	genre: 'Cloud Rap',
-			// 	yellowThreshold: 32,
-			// 	redThreshold: 52
 			// }
 		]
 	);
@@ -51,6 +27,9 @@ function App() {
 
 
 	function updateData(apiResponse) {
+		if(data == apiResponse) 
+			return;
+
 		setData(apiResponse);
 		
 		let newClubData = []
@@ -64,7 +43,7 @@ function App() {
 			newElement.genre = club[3];
 			newElement.yellowThreshold = club[4];
 			newElement.redThreshold = club[5];
-
+			
 			newClubData.push(newElement);
 		}
 
@@ -147,10 +126,10 @@ function App() {
 		<>
 			<h1>Nightclub Capacity</h1>
 			<h3>Each time someone enters/leaves the club, select the correct club and click the appropriate button</h3>
-
+{/* 
 			<div>
 				{(data != null && data != "")? JSON.stringify(data) : "No data returned from server"}
-			</div>
+			</div> */}
 			
 			<AddModal addClubCommand={addClub}></AddModal>
 
