@@ -1,8 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Container, Input, Label, } from 'reactstrap';
-import './App.css'
+import './App.css';
 import CardGrid from './components/CardGrid';
 import AddModal from './components/AddModal';
+import ExampleComponent from './components/ExampleComponent';
+
 
 function App() {
 	const [clubData, setClubData] = useState(
@@ -44,6 +46,64 @@ function App() {
 
 	const [filter, setFilter] = useState("");
 
+	// HTTP SETUP
+	const [data, setData] = useState("");
+
+
+	function updateData(apiResponse) {
+		setData(apiResponse);
+		
+		let newClubData = []
+		for (let index = 0; index < data.length; index++) {
+			const club = data[index];
+			
+			let newElement = {};
+			newElement.id = club[0];
+			newElement.clubName = club[1];
+			newElement.location = club[2];
+			newElement.genre = club[3];
+			newElement.yellowThreshold = club[4];
+			newElement.redThreshold = club[5];
+
+			newClubData.push(newElement);
+		}
+
+		setClubData(newClubData);
+	}
+
+	function fetchData() {
+		fetch('http://localhost:4999/clubs')
+		.then(
+			(response) => 
+			{
+				if (response.status === 200)
+				{
+					return (response.json()) ;
+				}
+				else
+				{
+					console.log("HTTP error:" + response.status + ":" +  response.statusText);
+					return ([ ["status ", response.status]]);
+				}
+			}
+		)//The promise response is returned, then we extract the json data
+		.then ((jsonOutput) => //jsonOutput now has result of the data extraction
+			{
+				updateData(jsonOutput);
+			}
+		)
+		.catch((error) => 
+			{console.log(error);
+				updateData("");
+			} )
+
+	}
+
+	useEffect(() => {
+		fetchData();
+	});
+
+
 
 	function editClub(newData) {
 		let id = newData.id;
@@ -51,7 +111,6 @@ function App() {
 		for (let index = 0; index < clubData.length; index++) {
 			const club = clubData[index];
 			if(club.id == id) {
-				// let copy = Object.assign({}, club);
 				let updatedArray = clubData.slice();
 				updatedArray[index] = newData;
 				setClubData(updatedArray);
@@ -88,6 +147,10 @@ function App() {
 		<>
 			<h1>Nightclub Capacity</h1>
 			<h3>Each time someone enters/leaves the club, select the correct club and click the appropriate button</h3>
+
+			<div>
+				{(data != null && data != "")? JSON.stringify(data) : "No data returned from server"}
+			</div>
 			
 			<AddModal addClubCommand={addClub}></AddModal>
 
