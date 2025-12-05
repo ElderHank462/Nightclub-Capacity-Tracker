@@ -8,5 +8,13 @@ from .swen_344_db_utils import *
 class Clubs(Resource):
     def get(self):
         result = exec_get_all('SELECT * FROM clubs;')
-        print(f"\n\n\n GET called: {result} \n\n\n")
+        return result
+    
+    def delete(self):
+        parser = reqparse.RequestParser()
+        parser.add_argument('id')
+        args = parser.parse_args()
+
+        sql = 'DELETE FROM clubs WHERE id = %s'
+        result = exec_commit(sql, args['id'])
         return result

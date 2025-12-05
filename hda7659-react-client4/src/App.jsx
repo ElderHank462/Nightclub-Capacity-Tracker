@@ -27,14 +27,11 @@ function App() {
 
 
 	function updateData(apiResponse) {
-		if(data == apiResponse) 
-			return;
-
 		setData(apiResponse);
-		
+
 		let newClubData = []
-		for (let index = 0; index < data.length; index++) {
-			const club = data[index];
+		for (let index = 0; index < apiResponse.length; index++) {
+			const club = apiResponse[index];
 			
 			let newElement = {};
 			newElement.id = club[0];
@@ -51,6 +48,7 @@ function App() {
 	}
 
 	function fetchData() {
+		
 		fetch('http://localhost:4999/clubs')
 		.then(
 			(response) => 
@@ -61,7 +59,6 @@ function App() {
 				}
 				else
 				{
-					console.log("HTTP error:" + response.status + ":" +  response.statusText);
 					return ([ ["status ", response.status]]);
 				}
 			}
@@ -78,9 +75,39 @@ function App() {
 
 	}
 
+	function deleteData(clubId) {
+		fetch(`http://localhost:4999/clubs/${clubId}`, {
+			method: 'DELETE'
+		})
+		.then(
+			(response) => 
+			{
+				if (response.status === 200)
+				{
+					return (response.json()) ;
+				}
+				else
+				{
+					console.log("HTTP error:" + response.status + ":" +  response.statusText);
+					return ([ ["status ", response.status]]);
+				}
+			}
+		)
+		.catch((error) => 
+			{console.log(error);
+				updateData("");
+			} )
+
+	}
+
 	useEffect(() => {
-		fetchData();
-	});
+		const timer = setTimeout(() => {
+			fetchData();
+		// Your API call or logic goes here
+		}, 1000);
+
+		return () => clearTimeout(timer);
+	}, []);
 
 
 
@@ -126,10 +153,6 @@ function App() {
 		<>
 			<h1>Nightclub Capacity</h1>
 			<h3>Each time someone enters/leaves the club, select the correct club and click the appropriate button</h3>
-{/* 
-			<div>
-				{(data != null && data != "")? JSON.stringify(data) : "No data returned from server"}
-			</div> */}
 			
 			<AddModal addClubCommand={addClub}></AddModal>
 
