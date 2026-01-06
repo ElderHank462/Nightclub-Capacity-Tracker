@@ -149,6 +149,8 @@ function App() {
 				console.log(error);
 				fetchData();
 			} )
+
+		fetchData();
 	}
 
 	// function deleteClub(id) {
