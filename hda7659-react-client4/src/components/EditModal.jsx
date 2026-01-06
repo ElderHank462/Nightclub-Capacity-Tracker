@@ -26,6 +26,7 @@ export default function EditModal({id, clubName, location, genre, yellowThreshol
     const handleSubmit = (e) => {
         e.preventDefault();
 
+
         applyEditsCommand(formData);
     };
 

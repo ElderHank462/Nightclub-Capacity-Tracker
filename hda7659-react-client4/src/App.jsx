@@ -103,14 +103,39 @@ function App() {
 
 
 
-	function editClub(newData) {
-		let id = newData.id;
+	function editClub(data) {
+		let id = data.id;
+
+		fetch('http://localhost:4999/clubs', {
+			method: 'PUT',
+			headers: {
+				'Content-Type': 'application/json'
+			},
+			body: JSON.stringify(data)
+		})
+		.then(
+			(response) => 
+			{
+				if (response.status === 200)
+				{
+					return (response.json()) ;
+				}
+				else
+				{
+					return ([ ["status ", response.status]]);
+				}
+			}
+		)
+		.catch((error) => 
+			{
+				console.log(error);
+			} )
 
 		for (let index = 0; index < clubData.length; index++) {
 			const club = clubData[index];
 			if(club.id == id) {
 				let updatedArray = clubData.slice();
-				updatedArray[index] = newData;
+				updatedArray[index] = data;
 				setClubData(updatedArray);
 				return;
 			}
