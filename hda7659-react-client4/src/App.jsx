@@ -73,14 +73,21 @@ function App() {
 	}
 
 	function deleteClub(clubId) {
-		fetch(`http://localhost:4999/clubs/${clubId}`, {
-			method: 'DELETE'
+		fetch(`http://localhost:4999/clubs`, {
+			method: 'DELETE',
+			headers: {
+				'Content-Type': 'application/json'
+			},
+			body: JSON.stringify({
+				id: clubId
+			})
 		})
 		.then(
 			(response) => 
 			{
 				if (response.status === 200)
 				{
+					fetchData();
 					return (response.json()) ;
 				}
 				else
@@ -92,8 +99,9 @@ function App() {
 		)
 		.catch((error) => 
 			{console.log(error);
-				fetchData("");
+				fetchData();
 			} )
+
 
 	}
 
@@ -103,20 +111,46 @@ function App() {
 
 
 
-	function editClub(newData) {
-		let id = newData.id;
+	function editClub(data) {
+		let id = data.id;
 
-		for (let index = 0; index < clubData.length; index++) {
-			const club = clubData[index];
-			if(club.id == id) {
-				let updatedArray = clubData.slice();
-				updatedArray[index] = newData;
-				setClubData(updatedArray);
-				return;
+		fetch('http://localhost:4999/clubs', {
+			method: 'PUT',
+			headers: {
+				'Content-Type': 'application/json'
+			},
+			body: JSON.stringify(data)
+		})
+		.then(
+			(response) => 
+			{
+				if (response.status === 200)
+				{
+					fetchData();
+					return (response.json()) ;
+				}
+				else
+				{
+					return ([ ["status ", response.status]]);
+				}
 			}
-			else
-				continue;
-		}
+		)
+		.catch((error) => 
+			{
+				console.log(error);
+			} )
+
+		// for (let index = 0; index < clubData.length; index++) {
+		// 	const club = clubData[index];
+		// 	if(club.id == id) {
+		// 		let updatedArray = clubData.slice();
+		// 		updatedArray[index] = data;
+		// 		setClubData(updatedArray);
+		// 		return;
+		// 	}
+		// 	else
+		// 		continue;
+		// }
 	}
 
 	function addClub(data) {
@@ -149,24 +183,10 @@ function App() {
 				console.log(error);
 				fetchData();
 			} )
+
+		fetchData();
 	}
 
-	// function deleteClub(id) {
-	// 	deleteData(id);
-
-	// 	// let clubIndex = -1;
-	// 	// for (let index = 0; index < clubData.length; index++) {
-	// 	// 	const club = clubData[index];
-	// 	// 	if(club.id == id)
-	// 	// 		clubIndex = index;
-	// 	// }
-	// 	// let newData = clubData.slice();
-
-	// 	// if (clubIndex != -1) {
-	// 	// 	newData.splice(clubIndex, 1);
-	// 	// }
-	// 	// setClubData(newData);
-	// }
 
 	
 	return (

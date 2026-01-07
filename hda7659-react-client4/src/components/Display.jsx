@@ -61,7 +61,7 @@ export default function Display({id, clubName, location, genre, yellowThreshold,
             <Card className='h-100'>
                 <CardHeader style={displayStyle}>
                     <EditModal id={id} clubName={clubName} location={location} genre={genre} yellowThreshold={yellowThreshold} redThreshold={redThreshold} applyEditsCommand={applyEditsCommand}></EditModal>
-                    <DeleteModal id={id} deleteCommand={deleteCommand}></DeleteModal>
+                    <DeleteModal id={id} deleteCommand={deleteCommand} clubName={clubName}></DeleteModal>
                 </CardHeader>
                 <CardBody style={displayStyle}>
                     <CardTitle tag="h5">

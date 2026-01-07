@@ -1,7 +1,7 @@
 import Display from "./Display";
 import { Row, Alert } from "reactstrap";
 
-export default function CardList({data, applyEditsCommand, deleteCommand, filter}) {
+export default function CardGrid({data, applyEditsCommand, deleteCommand, filter}) {
     if (!data || data.length === 0) {
         return <Alert color="info">No cards available to display.</Alert>;
     }
