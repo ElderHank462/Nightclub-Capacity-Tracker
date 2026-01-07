@@ -196,10 +196,10 @@ function App() {
 			
 			<AddModal addClubCommand={addClub}></AddModal>
 
-			<Label for="filter-input" className='mx-5 text-left d-block'>Search by location:</Label>
+			{/* <Label for="filter-input" className='mx-5 text-left d-block'>Search by location:</Label> */}
 			<Input id="filter-input" type="text" onChange={(e) => {
 				setFilter(e.target.value);
-			}} className='mx-auto w-75 '></Input>
+			}} className='mx-auto my-3 w-75 ' placeholder='Search for clubs by location'></Input>
 			<Container className='my-5 vh-100'>
 				<CardGrid data={clubData} applyEditsCommand={editClub} deleteCommand={deleteClub} filter={filter}/>
 			</Container>
