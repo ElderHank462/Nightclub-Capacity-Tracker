@@ -73,14 +73,21 @@ function App() {
 	}
 
 	function deleteClub(clubId) {
-		fetch(`http://localhost:4999/clubs/${clubId}`, {
-			method: 'DELETE'
+		fetch(`http://localhost:4999/clubs`, {
+			method: 'DELETE',
+			headers: {
+				'Content-Type': 'application/json'
+			},
+			body: JSON.stringify({
+				id: clubId
+			})
 		})
 		.then(
 			(response) => 
 			{
 				if (response.status === 200)
 				{
+					fetchData();
 					return (response.json()) ;
 				}
 				else
@@ -92,8 +99,9 @@ function App() {
 		)
 		.catch((error) => 
 			{console.log(error);
-				fetchData("");
+				fetchData();
 			} )
+
 
 	}
 
@@ -118,6 +126,7 @@ function App() {
 			{
 				if (response.status === 200)
 				{
+					fetchData();
 					return (response.json()) ;
 				}
 				else
@@ -131,17 +140,17 @@ function App() {
 				console.log(error);
 			} )
 
-		for (let index = 0; index < clubData.length; index++) {
-			const club = clubData[index];
-			if(club.id == id) {
-				let updatedArray = clubData.slice();
-				updatedArray[index] = data;
-				setClubData(updatedArray);
-				return;
-			}
-			else
-				continue;
-		}
+		// for (let index = 0; index < clubData.length; index++) {
+		// 	const club = clubData[index];
+		// 	if(club.id == id) {
+		// 		let updatedArray = clubData.slice();
+		// 		updatedArray[index] = data;
+		// 		setClubData(updatedArray);
+		// 		return;
+		// 	}
+		// 	else
+		// 		continue;
+		// }
 	}
 
 	function addClub(data) {
