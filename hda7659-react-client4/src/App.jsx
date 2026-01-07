@@ -187,22 +187,6 @@ function App() {
 		fetchData();
 	}
 
-	// function deleteClub(id) {
-	// 	deleteData(id);
-
-	// 	// let clubIndex = -1;
-	// 	// for (let index = 0; index < clubData.length; index++) {
-	// 	// 	const club = clubData[index];
-	// 	// 	if(club.id == id)
-	// 	// 		clubIndex = index;
-	// 	// }
-	// 	// let newData = clubData.slice();
-
-	// 	// if (clubIndex != -1) {
-	// 	// 	newData.splice(clubIndex, 1);
-	// 	// }
-	// 	// setClubData(newData);
-	// }
 
 	
 	return (
